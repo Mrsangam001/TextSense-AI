@@ -1,0 +1,11 @@
+.venv312/
+__pycache__/
+*.py[cod]
+.npm-cache/
+data/*
+models/*
+backup_before_vocab_repair/
+metrics/*
+!data/.gitkeep
+!models/.gitkeep
+!metrics/.gitkeep

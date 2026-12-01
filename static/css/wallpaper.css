@@ -1,0 +1,380 @@
+:root {
+  --aurora-scene: url("../assets/violet-aurora.png");
+  --tide-scene: repeating-radial-gradient(ellipse at 87% -18%, #9dfff00e 0 1px, transparent 2px 17px),
+    radial-gradient(ellipse at 85% 12%, #178f91 0%, transparent 56%),
+    radial-gradient(ellipse at 23% 76%, #163e60 0%, transparent 55%);
+  --ember-scene: repeating-radial-gradient(ellipse at 106% 110%, #ffd2a017 0 1px, transparent 2px 22px),
+    radial-gradient(ellipse at 83% 24%, #ab623f 0%, transparent 52%),
+    radial-gradient(ellipse at 62% 92%, #67334a 0%, transparent 55%);
+  --wallpaper-scene: var(--aurora-scene);
+  --wallpaper-base: #111027;
+  --wallpaper-haze: #a673dc;
+  --hero-wash: #160f24;
+  --hero-art-filter: none;
+}
+
+:root[data-wallpaper="tide"] {
+  --wallpaper-scene: var(--tide-scene);
+  --wallpaper-base: #091b28;
+  --wallpaper-haze: #59c5c5;
+  --hero-wash: #0c222c;
+  --hero-art-filter: hue-rotate(265deg);
+  --hero-accent: #a7efe6;
+}
+
+:root[data-wallpaper="ember"] {
+  --wallpaper-scene: var(--ember-scene);
+  --wallpaper-base: #271425;
+  --wallpaper-haze: #f2a977;
+  --hero-wash: #261521;
+  --hero-art-filter: hue-rotate(100deg);
+  --hero-accent: #ffdaa8;
+}
+
+:root[data-wallpaper="tide"]:not([data-theme="light"]) {
+  --bg: #091922;
+  --rail: #10222d;
+  --surface: #132630;
+  --raised: #1e3742;
+  --line: #314d59;
+  --accent: #a9ece3;
+  --primary: #8ce3d7;
+  --glyph: #133536;
+}
+
+:root[data-wallpaper="ember"]:not([data-theme="light"]) {
+  --bg: #201322;
+  --rail: #261b2a;
+  --surface: #2c1f2e;
+  --raised: #3c2b39;
+  --line: #554052;
+  --accent: #ffdfb9;
+  --primary: #ffd3a4;
+  --glyph: #392227;
+}
+
+:root[data-wallpaper="tide"][data-theme="light"] {
+  --bg: #eff7f7;
+  --rail: #f9ffff;
+  --raised: #e2f2f0;
+  --line: #c8dfde;
+  --accent: #145b57;
+  --primary: #155c58;
+}
+
+:root[data-wallpaper="ember"][data-theme="light"] {
+  --bg: #fcf4f2;
+  --rail: #fffaf8;
+  --raised: #f6eae4;
+  --line: #e7d5ce;
+  --accent: #833e45;
+  --primary: #893d46;
+}
+
+body {
+  isolation: isolate;
+}
+
+.workspace-wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.workspace-wallpaper::before,
+.workspace-wallpaper::after {
+  content: "";
+  position: absolute;
+}
+
+.workspace-wallpaper::before {
+  inset: -8%;
+  background-image: var(--wallpaper-scene);
+  background-color: var(--wallpaper-base);
+  background-position: 66% 46%;
+  background-size: cover;
+  animation: wallpaper-drift 32s ease-in-out infinite alternate;
+}
+
+.workspace-wallpaper::after {
+  inset: 0;
+  background: linear-gradient(130deg,
+    color-mix(in srgb, var(--bg) 93%, transparent),
+    color-mix(in srgb, var(--bg) 65%, transparent) 65%,
+    color-mix(in srgb, var(--bg) 92%, transparent));
+}
+
+:root[data-theme="light"] .workspace-wallpaper::after {
+  background: linear-gradient(150deg, #fff9 12%, color-mix(in srgb, var(--bg) 92%, transparent) 65%),
+    color-mix(in srgb, var(--bg) 75%, transparent);
+}
+
+:root[data-wallpaper="none"] .workspace-wallpaper {
+  display: none;
+}
+
+.hero {
+  background: var(--hero-wash);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -7%;
+  z-index: -1;
+  background-image: linear-gradient(95deg, var(--hero-wash) 20%, transparent 100%),
+    var(--wallpaper-scene);
+  background-color: var(--wallpaper-base);
+  background-size: cover;
+  background-position: 66% 47%;
+  animation: wallpaper-drift 32s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 42%;
+  background: radial-gradient(ellipse at 68% 58%, color-mix(in srgb, var(--wallpaper-haze) 30%, transparent), transparent 68%);
+  pointer-events: none;
+}
+
+.hero canvas {
+  filter: var(--hero-art-filter);
+  opacity: .62;
+}
+
+:root:not([data-wallpaper]) .hero canvas,
+:root[data-wallpaper="aurora"] .hero canvas {
+  opacity: .28;
+}
+
+.hero .eyebrow, .hero h1 em {
+  color: var(--hero-accent, #dfc3ff);
+}
+
+.hero .primary {
+  background: var(--hero-accent, #c9abff);
+}
+
+:root[data-wallpaper="none"] .hero {
+  background: #211e36;
+}
+
+:root[data-wallpaper="none"] .hero::before,
+:root[data-wallpaper="none"] .hero::after {
+  display: none;
+}
+
+:root[data-motion="paused"] .hero::before,
+:root[data-motion="paused"] .workspace-wallpaper::before {
+  animation-play-state: paused;
+}
+
+@keyframes wallpaper-drift {
+  from { transform: translate3d(-2%, -1%, 0) scale(1); }
+  to { transform: translate3d(4%, 3%, 0) scale(1.10); }
+}
+
+.appearance-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.wallpaper-button {
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.appearance-actions .theme:hover, .wallpaper-heading button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.wallpaper-picker {
+  width: min(620px, calc(100% - 28px));
+  max-height: calc(100% - 28px);
+  padding: clamp(18px, 4vw, 27px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 80px #05051075;
+}
+
+.wallpaper-picker[open] {
+  animation: picker-enter .18s ease-out;
+}
+
+.wallpaper-picker::backdrop {
+  background: #08081788;
+}
+
+@keyframes picker-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.wallpaper-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.wallpaper-heading h2 {
+  margin-bottom: 5px;
+}
+
+.wallpaper-heading p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.wallpaper-options {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.wallpaper-option {
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  padding: 5px 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--bg);
+  color: var(--muted);
+  transition: border-color .17s, background .17s;
+}
+
+.wallpaper-option:hover,
+.wallpaper-option:has(input:checked) {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: var(--raised);
+}
+
+.wallpaper-option:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wallpaper-option input {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.wallpaper-swatch {
+  display: block;
+  height: 74px;
+  border-radius: 7px;
+  background-position: center;
+  background-size: cover;
+}
+
+.wallpaper-swatch.aurora { background-image: var(--aurora-scene); background-color: #111027; }
+.wallpaper-swatch.tide { background-image: var(--tide-scene); background-color: #091b28; }
+.wallpaper-swatch.ember { background-image: var(--ember-scene); background-color: #271425; }
+.wallpaper-swatch.none { background: #202235; }
+
+.wallpaper-name {
+  display: block;
+  margin-top: 6px;
+  font-size: .875rem;
+  text-align: center;
+}
+
+.wallpaper-motion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 19px 0 0;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.wallpaper-motion small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 400;
+}
+
+#wallpaper-motion {
+  appearance: none;
+  position: relative;
+  display: grid;
+  align-items: center;
+  width: 46px;
+  height: 26px;
+  flex: none;
+  padding: 3px;
+  margin: 0;
+  border-radius: 99px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+#wallpaper-motion::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform .17s;
+}
+
+#wallpaper-motion:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+#wallpaper-motion:checked::before {
+  transform: translateX(20px);
+  background: var(--glyph);
+}
+
+#wallpaper-motion:disabled {
+  opacity: .65;
+  cursor: default;
+}
+
+@media (max-width: 600px) {
+  header { gap: 8px; }
+  .crumb { min-width: 0; }
+  .crumb-section, .crumb > .icon { display: none; }
+  .crumb strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wallpaper-button span { display: inline; }
+  .wallpaper-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wallpaper-swatch { height: 62px; }
+  .hero::before {
+    background-image: linear-gradient(180deg, var(--hero-wash) 14%, transparent 104%), var(--wallpaper-scene);
+    background-position: 65% bottom;
+  }
+  .hero::after { inset: 52% 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-wallpaper::before, .hero::before, .wallpaper-picker[open] {
+    animation: none;
+  }
+}

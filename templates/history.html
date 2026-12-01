@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<div class="heading"><div><p class="eyebrow">Analysis archive</p><h1>Prediction history</h1><p>Find and manage reviews saved on this computer.</p></div></div>
+<section class="panel"><form class="filters" id="filter"><label>Search reviews<input id="search" type="search" maxlength="200" placeholder="Search for a word or phrase"></label><label>Sentiment<select id="sentiment"><option value="">All sentiments</option><option>Positive</option><option>Negative</option></select></label><button class="btn primary">Search</button></form><p id="notice" role="status"></p>
+<div class="scroll"><table><thead><tr><th>Review</th><th>Sentiment</th><th>Confidence</th><th>Date</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button id="prev" class="btn secondary">Previous</button><small id="page-count"></small><button id="next" class="btn secondary">Next</button></div></section>{% endblock %}

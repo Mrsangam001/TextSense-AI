@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<div class="heading"><div><p class="eyebrow">Analysis studio</p><h1>Batch analysis</h1><p>Classify multiple reviews in a single CSV upload.</p></div></div>
+<form class="panel" id="upload"><label for="csv">Review file</label><div class="upload"><span class="tile">{{ icon('file') }}</span><div><input type="file" id="csv" name="file" accept=".csv,text/csv" required><p>UTF-8 CSV with a <code>text</code> column. Up to 200 rows and 1 MiB.</p></div></div>
+<button class="btn primary" type="submit">{{ icon('batch') }}Analyze batch</button><p role="status" id="notice"></p></form>
+<section class="panel" id="batch-results" hidden><div class="heading"><h2>Batch results</h2><button class="btn secondary" id="download">Download CSV</button></div><div class="scroll"><table><thead><tr><th>Row</th><th>Review</th><th>Sentiment</th><th>Confidence</th></tr></thead><tbody id="rows"></tbody></table></div></section>{% endblock %}
